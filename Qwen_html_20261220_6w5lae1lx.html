@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чайхана Лаззат — Узбекская кухня в Мытищах 24/7</title>
+    <meta name="description" content="Настоящая узбекская кухня в Мытищах. Круглосуточная доставка от 1000 ₽. Плов, шашлык, манты, самса из тандыра.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #FAF7F2;
+            --card: #FFFFFF;
+            --border: #EAE3D9;
+            --border-strong: #D9CFC0;
+            --text: #231F20;
+            --text-muted: #6B635B;
+            --text-soft: #8A8278;
+            --accent: #C85A32;
+            --accent-dark: #A84828;
+            --accent-soft: #F3E4DC;
+            --olive: #3B5249;
+            --olive-soft: #E4EAE6;
+            --gold: #C9A961;
+            --shadow-sm: 0 2px 8px rgba(139, 115, 85, 0.06);
+            --shadow-md: 0 8px 24px rgba(139, 115, 85, 0.08);
+            --shadow-lg: 0 16px 48px rgba(139, 115, 85, 0.12);
+            --radius: 18px;
+            --radius-sm: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 247, 242, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            height: 64px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .badge-24 {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--olive-soft);
+            color: var(--olive);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .badge-24::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--olive);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .header-nav a {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header-nav a:hover {
+            color: var(--accent);
+        }
+
+        .header-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .header-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-phone {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.3s;
+        }
+
+        .header-phone:hover {
+            color: var(--accent);
+        }
+
+        .header-phone svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent);
+        }
+
+        .cart-btn {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .cart-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cart-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cart-count.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Burger */
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+            background: none;
+            border: none;
+        }
+
+        .burger span {
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 24px;
+            flex-direction: column;
+            gap: 4px;
+            border-bottom: 1px solid var(--border);
+            transform: translateY(-120%);
+            transition: transform 0.3s ease;
+            z-index: 999;
+            box-shadow: var(--shadow-md);
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .mobile-menu a {
+            color: var(--text);
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            transition: background 0.2s;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--card);
+            color: var(--accent);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            margin-top: 72px;
+            padding: 60px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.4rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--text);
+        }
+
+        .hero h1 em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 480px;
+            line-height: 1.65;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(200, 90, 50, 0.25);
+        }
+
+        .btn-outline {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Hero image */
+        .hero-image-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #E8C9A0 0%, #D4A574 40%, #B8895A 100%);
+        }
+
+        .hero-image-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(139, 69, 19, 0.2), transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-rating-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 3;
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-rating-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1;
+        }
+
+        .hero-rating-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .hero-rating-text strong {
+            color: var(--text);
+            font-weight: 600;
+            display: block;
+        }
+
+        .hero-rating-star {
+            margin-left: auto;
+            width: 36px;
+            height: 36px;
+            background: var(--accent-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-rating-star svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent);
+        }
+
+        /* ===== FEATURES STRIP ===== */
+        .features-strip {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 40px 24px;
+        }
+
+        .features-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .feature-item {
+            padding: 8px 28px;
+            position: relative;
+        }
+
+        .feature-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: 0;
+            bottom: 10%;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .feature-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-item-title svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .feature-item-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        .section {
+            padding: 90px 24px;
+        }
+
+        .section-head {
+            max-width: 700px;
+            margin: 0 auto 56px;
+            text-align: center;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .section-title em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            color: var(--text);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .stat-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 22px;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .about-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .about-badge {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 9px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .about-badge:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .about-badge svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent);
+        }
+
+        .about-image-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 48px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(200, 90, 50, 0.04) 0%, transparent 60%);
+        }
+
+        .rating-big {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin: 14px 0 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rating-stars svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--gold);
+        }
+
+        .rating-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+        }
+
+        .rating-text strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* ===== MENU ===== */
+        .menu-section {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .menu-categories {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .category-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .category-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .category-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .dish-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
+        }
+
+        .dish-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #E8C9A0 0%, #D4A574 100%);
+            display: block;
+        }
+
+        .dish-info {
+            padding: 22px;
+        }
+
+        .dish-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .dish-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.55;
+            min-height: 40px;
+        }
+
+        .dish-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dish-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .dish-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-weight: 600;
+        }
+
+        .qty-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .qty-display {
+            font-size: 1rem;
+            font-weight: 700;
+            min-width: 24px;
+            text-align: center;
+            display: none;
+            color: var(--text);
+        }
+
+        .qty-display.visible {
+            display: block;
+        }
+
+        .add-btn {
+            padding: 9px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--accent);
+            background: transparent;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .add-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .add-btn.hidden {
+            display: none;
+        }
+
+        /* ===== DELIVERY ===== */
+        .delivery-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .delivery-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 32px;
+            transition: all 0.3s;
+        }
+
+        .delivery-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .delivery-card-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .delivery-card-icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--accent);
+        }
+
+        .delivery-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .delivery-card > p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .delivery-card ul {
+            list-style: none;
+        }
+
+        .delivery-card ul li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 7px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .delivery-card ul li::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--olive-soft);
+            flex-shrink: 0;
+            margin-top: 2px;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233B5249' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 11px;
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--accent);
+        }
+
+        .contact-item h4 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-soft);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 6px;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 1.02rem;
+            color: var(--text);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-item small {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 0.88rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text);
+            transition: stroke 0.3s;
+        }
+
+        .social-link:hover svg {
+            stroke: #fff;
+        }
+
+        .contact-map {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            min-height: 420px;
+            background: var(--card);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            border: none;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 40px 24px;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        .footer a {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ===== ORDER PANEL ===== */
+        .order-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120%);
+            background: var(--text);
+            color: #fff;
+            border-radius: 60px;
+            padding: 10px 10px 10px 26px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 998;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 20px 50px rgba(35, 31, 32, 0.3);
+            max-width: calc(100% - 40px);
+        }
+
+        .order-panel.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .order-info {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .order-total {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .order-items-count {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .order-submit {
+            padding: 12px 24px;
+            border-radius: 50px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .order-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        .order-submit svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 960px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-image-wrap {
+                aspect-ratio: 16/11;
+                max-width: 560px;
+                margin: 0 auto;
+            }
+
+            .features-strip-inner {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .feature-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .feature-item {
+                padding: 8px 16px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .delivery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-nav {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .header-phone {
+                display: none;
+            }
+
+            .hero {
+                padding: 40px 24px 60px;
+            }
+
+            .section {
+                padding: 60px 24px;
+            }
+
+            .features-strip-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .feature-item::after {
+                display: none !important;
+            }
+
+            .feature-item {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .feature-item:last-child {
+                border-bottom: none;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .order-panel {
+                bottom: 16px;
+                padding: 8px 8px 8px 20px;
+                gap: 14px;
+            }
+
+            .order-total {
+                font-size: 1.1rem;
+            }
+
+            .order-submit {
+                padding: 10px 18px;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0 16px;
+            }
+
+            .logo {
+                font-size: 1.15rem;
+            }
+
+            .badge-24 {
+                font-size: 0.65rem;
+                padding: 4px 8px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="header-left">
+            <a href="#" class="logo">Чайхана <span>Лаззат</span></a>
+            <span class="badge-24">24/7</span>
+        </div>
+
+        <nav class="header-nav">
+            <a href="#menu">Меню</a>
+            <a href="#about">О нас</a>
+            <a href="#delivery">Доставка</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="tel:+79688003939" class="header-phone">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +7 (968) 800-39-39
+            </a>
+            <button class="cart-btn" onclick="scrollToMenu()" aria-label="Корзина">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+            <button class="burger" id="burger" onclick="toggleMenu()" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#menu" onclick="closeMenu()">Меню</a>
+        <a href="#about" onclick="closeMenu()">О нас</a>
+        <a href="#delivery" onclick="closeMenu()">Доставка</a>
+        <a href="#contacts" onclick="closeMenu()">Контакты</a>
+        <a href="tel:+79688003939">Позвонить: +7 (968) 800-39-39</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Мытищи • Шараповский проезд, 9 • 24/7
+                </div>
+                <h1>Горячий плов, шашлык на углях и <em>выпечка из тандыра</em></h1>
+                <p class="hero-desc">Настоящая узбекская кухня в сердце Мытищ. Бесплатная доставка по городу при заказе от 1000 ₽ — привезём горячим в любое время суток.</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">
+                        Выбрать блюда
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="https://wa.me/79688003939?text=Здравствуйте!%20Хочу%20сделать%20заказ%20в%20Чайхана%20Лаззат" class="btn btn-outline" target="_blank">
+                        Заказать в WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrap">
+                <img src="images/hero-food.jpg" alt="Блюда чайханы Лаззат" class="hero-image" onerror="this.style.display='none'">
+                <div class="hero-rating-badge">
+                    <div class="hero-rating-number">4,7</div>
+                    <div class="hero-rating-text">
+                        <strong>на Яндекс Картах</strong>
+                        более 2000 оценок
+                    </div>
+                    <div class="hero-rating-star">
+                        <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <section class="features-strip">
+        <div class="features-strip-inner">
+            <div class="feature-item">
+                <div class="feature-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+                    Собственная пекарня и тандыр
+                </div>
+                <div class="feature-item-desc">Свежие лепёшки и самса прямо из глиняной печи каждый час</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Кухня 24/7 без выходных
+                </div>
+                <div class="feature-item-desc">Готовим днём, ночью и в праздники — всегда горячее и свежее</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    Доставка от 1000 ₽ бесплатно
+                </div>
+                <div class="feature-item-desc">Привезём по всем Мытищам в течение 40–60 минут</div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    5 минут от станции Мытищи
+                </div>
+                <div class="feature-item-desc">Шараповский проезд, 9 — рядом с ТРК «Красный Кит»</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-head">
+            <span class="section-eyebrow">О чайхане</span>
+            <h2 class="section-title">Место, где живёт <em>восточное гостеприимство</em></h2>
+            <p class="section-subtitle">Традиционные рецепты, свежие продукты и настоящая атмосфера Узбекистана в Мытищах</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Вкус настоящего Узбекистана</h3>
+                <p>Мы готовим по традиционным рецептам, которые передаются из поколения в поколение. Наш повар — мастер с многолетним опытом — использует только аутентичные специи и свежие продукты.</p>
+                <p>Собственная пекарня с тандыром позволяет нам каждый час выдавать свежую самсу и лепёшки, которые так любят наши гости. А мангал работает без остановки — шашлык всегда на углях.</p>
+
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4.7</div>
+                        <div class="stat-label">Рейтинг на Яндекс Картах</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2000+</div>
+                        <div class="stat-label">Положительных отзывов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Работаем без выходных</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Лет любимы гостями</div>
+                    </div>
+                </div>
+
+                <div class="about-badges">
+                    <div class="about-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        Работаем 24/7
+                    </div>
+                    <div class="about-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                        Свежая выпечка из тандыра
+                    </div>
+                    <div class="about-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        Еда навынос и доставка
+                    </div>
+                    <div class="about-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        Оплата картой и переводом
+                    </div>
+                    <div class="about-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Продукция Халяль
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-image-card">
+                <div class="rating-big">4.7</div>
+                <div class="rating-stars">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <div class="rating-text">
+                    на основе <strong>более 2000 оценок</strong><br>
+                    на Яндекс Картах
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section menu-section" id="menu">
+        <div class="section-head">
+            <span class="section-eyebrow">Наше меню</span>
+            <h2 class="section-title">Выбирайте <em>любимые блюда</em></h2>
+            <p class="section-subtitle">Плов из казана, шашлык на углях, манты, самса из тандыра и многое другое</p>
+        </div>
+
+        <div class="menu-categories">
+            <button class="category-btn active" onclick="filterMenu('all', this)">Все</button>
+            <button class="category-btn" onclick="filterMenu('second', this)">Вторые блюда</button>
+            <button class="category-btn" onclick="filterMenu('grill', this)">Шашлыки</button>
+            <button class="category-btn" onclick="filterMenu('soup', this)">Первые блюда</button>
+            <button class="category-btn" onclick="filterMenu('salad', this)">Салаты</button>
+            <button class="category-btn" onclick="filterMenu('breakfast', this)">Завтраки</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section class="section" id="delivery">
+        <div class="section-head">
+            <span class="section-eyebrow">Доставка и оплата</span>
+            <h2 class="section-title">Привезём <em>горячее</em> к вашему порогу</h2>
+            <p class="section-subtitle">В любое время суток — днём, ночью и в праздники</p>
+        </div>
+
+        <div class="delivery-grid">
+            <div class="delivery-card">
+                <div class="delivery-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <h3>Доставка</h3>
+                <p>Бесплатная доставка по всем Мытищам при заказе от 1000 ₽. Привезём в течение 40–60 минут.</p>
+                <ul>
+                    <li>Работаем круглосуточно</li>
+                    <li>Еда приезжает горячей</li>
+                    <li>Упаковка сохраняет температуру</li>
+                </ul>
+            </div>
+            <div class="delivery-card">
+                <div class="delivery-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <h3>Оплата</h3>
+                <p>Принимаем все удобные способы оплаты — выбирайте свой:</p>
+                <ul>
+                    <li>Наличные курьеру</li>
+                    <li>Банковская карта</li>
+                    <li>Перевод по номеру телефона</li>
+                    <li>СБП — Система быстрых платежей</li>
+                </ul>
+            </div>
+            <div class="delivery-card">
+                <div class="delivery-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3>Самовывоз</h3>
+                <p>Заберите заказ сами — мы подготовим его к вашему приходу.</p>
+                <ul>
+                    <li>г. Мытищи, Шараповский проезд, стр. 9</li>
+                    <li>Рядом со станцией Мытищи и ТРК «Красный Кит»</li>
+                    <li>Готовим за 15–20 минут</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="section" id="contacts" style="background: var(--card); border-top: 1px solid var(--border);">
+        <div class="section-head">
+            <span class="section-eyebrow">Контакты</span>
+            <h2 class="section-title">Как нас <em>найти</em></h2>
+            <p class="section-subtitle">Приходите в гости или закажите доставку — мы всегда на связи</p>
+        </div>
+
+        <div class="contacts-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>г. Мытищи, Шараповский проезд, стр. 9<br><small>рядом со станцией Мытищи и ТРК «Красный Кит»</small></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Телефон</h4>
+                        <a href="tel:+79688003939">+7 (968) 800-39-39</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <h4>Режим работы</h4>
+                        <p>Круглосуточно, без выходных</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    </div>
+                    <div>
+                        <h4>Мессенджеры и соцсети</h4>
+                        <div class="social-links">
+                            <a href="https://wa.me/79688003939?text=Здравствуйте!%20Хочу%20сделать%20заказ%20в%20Чайхана%20Лаззат" class="social-link" target="_blank" title="WhatsApp">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            </a>
+                            <a href="https://vk.ru/chayhona.lazzat" class="social-link" target="_blank" title="ВКонтакте">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M7 8.5c1.5 0 2 1 2.5 2.5.3 1 .5 1.5 1 1.5s.7-.5.7-1.5V8.5h2v2.5c0 1 .5 1.5 1 1.5s.7-.5 1.3-1.5c.5-1 1-2.5 1-2.5h2s-.3 1.3-1.3 2.8c-.8 1.2-1.3 1.7-1.3 1.7s.5.5 1.3 1.5c1 1.3 1.3 2.5 1.3 2.5h-2.2s-.5-.8-1.3-1.8c-.7-.8-1.3-1.2-1.5-1.2-.3 0-.5.3-.5 1v1.7h-2s-.2-1.3-.8-2c-.7-.8-1.7-1-1.7-1L7 14V8.5z"/></svg>
+                            </a>
+                            <a href="https://yandex.ru/maps/?text=Мытищи,+Шараповский+проезд,+стр.+9" class="social-link" target="_blank" title="Яндекс Карты">
+                                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-map">
+                <iframe src="https://yandex.ru/map-widget/v1/?text=Мытищи%2C%20Шараповский%20проезд%2C%20стр.%209&z=16" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 <a href="#">Чайхана Лаззат</a>. Все права защищены. г. Мытищи, Шараповский проезд, стр. 9</p>
+    </footer>
+
+    <!-- ORDER PANEL -->
+    <div class="order-panel" id="orderPanel">
+        <div class="order-info">
+            <div class="order-total" id="orderTotal">0 ₽</div>
+            <div class="order-items-count" id="orderCount">0 блюд</div>
+        </div>
+        <a href="#" class="order-submit" id="orderSubmit" target="_blank">
+            Оформить в WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+    </div>
+
+    <script>
+        // ===== MENU DATA =====
+        const menuItems = [
+            // Вторые блюда
+            { id: 1, name: 'Плов из баранины', desc: 'Классический узбекский плов из казана с бараниной, морковью и специями', price: 450, category: 'second', image: 'images/dish1.jpg' },
+            { id: 2, name: 'Плов с курицей', desc: 'Ароматный плов с нежной курицей и зирой', price: 350, category: 'second', image: 'images/dish2.jpg' },
+            { id: 3, name: 'Манты с бараниной', desc: 'Лепные манты с сочной бараниной и луком, приготовленные на пару', price: 420, category: 'second', image: 'images/dish3.jpg' },
+            { id: 4, name: 'Манты с тыквой', desc: 'Нежные манты с начинкой из тыквы и курдючного жира', price: 380, category: 'second', image: 'images/dish4.jpg' },
+            { id: 5, name: 'Лагман', desc: 'Домашняя лапша с мясом, овощами и ароматным соусом', price: 390, category: 'second', image: 'images/dish5.jpg' },
+            { id: 6, name: 'Казан-кебаб', desc: 'Мясо с картофелем, приготовленное в казане на открытом огне', price: 480, category: 'second', image: 'images/dish6.jpg' },
+            { id: 7, name: 'Самса из тандыра', desc: 'Слоёная самса с бараниной и луком, выпеченная в тандыре', price: 150, category: 'second', image: 'images/dish7.jpg' },
+            { id: 8, name: 'Самса с тыквой', desc: 'Хрустящая самса с нежной начинкой из тыквы', price: 130, category: 'second', image: 'images/dish8.jpg' },
+
+            // Шашлыки
+            { id: 9, name: 'Шашлык из баранины', desc: 'Сочная баранина на углях, маринованная по-восточному', price: 520, category: 'grill', image: 'images/dish9.jpg' },
+            { id: 10, name: 'Шашлык из курицы', desc: 'Нежное куриное филе в фирменном маринаде', price: 350, category: 'grill', image: 'images/dish10.jpg' },
+            { id: 11, name: 'Люля-кебаб из баранины', desc: 'Рубленый кебаб из баранины с зеленью на шампуре', price: 420, category: 'grill', image: 'images/dish11.jpg' },
+            { id: 12, name: 'Люля-кебаб из курицы', desc: 'Сочный куриный люля-кебаб с ароматными специями', price: 320, category: 'grill', image: 'images/dish12.jpg' },
+            { id: 13, name: 'Шашлык из говядины', desc: 'Отборная говядина, маринованная в луковом соке', price: 480, category: 'grill', image: 'images/dish13.jpg' },
+            { id: 14, name: 'Крылышки на мангале', desc: 'Хрустящие куриные крылья с дымком', price: 320, category: 'grill', image: 'images/dish14.jpg' },
+
+            // Первые блюда
+            { id: 15, name: 'Шурпа', desc: 'Наваристый суп из баранины с картофелем и овощами', price: 380, category: 'soup', image: 'images/dish15.jpg' },
+            { id: 16, name: 'Мастава', desc: 'Рисовый суп с мясом, овощами и зеленью', price: 350, category: 'soup', image: 'images/dish16.jpg' },
+            { id: 17, name: 'Чучвара', desc: 'Мелкие узбекские пельмени в наваристом бульоне', price: 360, category: 'soup', image: 'images/dish17.jpg' },
+            { id: 18, name: 'Нохат шурпа', desc: 'Густой суп из баранины с нутом и специями', price: 400, category: 'soup', image: 'images/dish18.jpg' },
+
+            // Салаты
+            { id: 19, name: 'Ачичук', desc: 'Свежий салат из томатов и лука с базиликом', price: 220, category: 'salad', image: 'images/dish19.jpg' },
+            { id: 20, name: 'Салат с бараниной', desc: 'Тёплый салат с обжаренной бараниной и овощами', price: 380, category: 'salad', image: 'images/dish20.jpg' },
+            { id: 21, name: 'Оливье по-восточному', desc: 'Классический салат с фирменной заправкой', price: 280, category: 'salad', image: 'images/dish21.jpg' },
+            { id: 22, name: 'Салат из свежих овощей', desc: 'Помидоры, огурцы, перец и зелень', price: 250, category: 'salad', image: 'images/dish22.jpg' },
+
+            // Завтраки
+            { id: 23, name: 'Яичница с луком и помидорами', desc: 'Классический восточный завтрак на сковороде', price: 220, category: 'breakfast', image: 'images/dish23.jpg' },
+            { id: 24, name: 'Каша с мясом', desc: 'Рассыпчатая каша с обжаренной бараниной', price: 280, category: 'breakfast', image: 'images/dish24.jpg' },
+            { id: 25, name: 'Горячие бутерброды', desc: 'Свежий лепёшка с сыром и ветчиной из тандыра', price: 200, category: 'breakfast', image: 'images/dish25.jpg' },
+            { id: 26, name: 'Чай с молоком и лепёшкой', desc: 'Ароматный чай с горящей свежей лепёшкой', price: 150, category: 'breakfast', image: 'images/dish26.jpg' },
+        ];
+
+        // ===== STATE =====
+        let cart = {};
+        let currentFilter = 'all';
+
+        // ===== RENDER MENU =====
+        function renderMenu(filter = 'all') {
+            const grid = document.getElementById('menuGrid');
+            const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                return `
+                    <div class="dish-card" data-id="${item.id}" data-category="${item.category}">
+                        <img src="${item.image}" alt="${item.name}" class="dish-image" onerror="this.style.background='linear-gradient(135deg, #E8C9A0 0%, #D4A574 100%)'; this.alt='';">
+                        <div class="dish-info">
+                            <div class="dish-name">${item.name}</div>
+                            <div class="dish-desc">${item.desc}</div>
+                            <div class="dish-bottom">
+                                <div class="dish-price">${item.price} ₽</div>
+                                <div class="dish-controls" id="controls-${item.id}">
+                                    ${qty === 0 ? `
+                                        <button class="add-btn" onclick="addToCart(${item.id})">В корзину</button>
+                                    ` : `
+                                        <button class="qty-btn" onclick="decreaseItem(${item.id})">−</button>
+                                        <span class="qty-display visible">${qty}</span>
+                                        <button class="qty-btn" onclick="increaseItem(${item.id})">+</button>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== UPDATE SINGLE CARD (no full re-render) =====
+        function updateCardControls(id) {
+            const controls = document.getElementById(`controls-${id}`);
+            if (!controls) return;
+
+            const qty = cart[id] || 0;
+
+            if (qty === 0) {
+                controls.innerHTML = `<button class="add-btn" onclick="addToCart(${id})">В корзину</button>`;
+            } else {
+                controls.innerHTML = `
+                    <button class="qty-btn" onclick="decreaseItem(${id})">−</button>
+                    <span class="qty-display visible">${qty}</span>
+                    <button class="qty-btn" onclick="increaseItem(${id})">+</button>
+                `;
+            }
+        }
+
+        // ===== CART ACTIONS =====
+        function addToCart(id) {
+            cart[id] = 1;
+            updateCardControls(id);
+            updateCartUI();
+        }
+
+        function increaseItem(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            updateCardControls(id);
+            updateCartUI();
+        }
+
+        function decreaseItem(id) {
+            if (cart[id] > 1) {
+                cart[id]--;
+            } else {
+                delete cart[id];
+            }
+            updateCardControls(id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+            const totalPrice = Object.entries(cart).reduce((sum, [id, qty]) => {
+                const item = menuItems.find(i => i.id === parseInt(id));
+                return sum + (item ? item.price * qty : 0);
+            }, 0);
+
+            const countEl = document.getElementById('cartCount');
+            countEl.textContent = totalItems;
+            if (totalItems > 0) {
+                countEl.classList.add('visible');
+            } else {
+                countEl.classList.remove('visible');
+            }
+
+            const panel = document.getElementById('orderPanel');
+            if (totalItems > 0) {
+                panel.classList.add('visible');
+                document.getElementById('orderTotal').textContent = totalPrice + ' ₽';
+                document.getElementById('orderCount').textContent = totalItems + ' ' + pluralize(totalItems, 'блюдо', 'блюда', 'блюд');
+
+                let message = 'Здравствуйте! Хочу сделать заказ:\n\n';
+                Object.entries(cart).forEach(([id, qty]) => {
+                    const item = menuItems.find(i => i.id === parseInt(id));
+                    if (item) {
+                        message += `• ${item.name} × ${qty} — ${item.price * qty} ₽\n`;
+                    }
+                });
+                message += `\nИтого: ${totalPrice} ₽`;
+                document.getElementById('orderSubmit').href = `https://wa.me/79688003939?text=${encodeURIComponent(message)}`;
+            } else {
+                panel.classList.remove('visible');
+            }
+        }
+
+        function pluralize(n, one, two, five) {
+            let abs = Math.abs(n) % 100;
+            if (abs >= 11 && abs <= 19) return five;
+            abs = abs % 10;
+            if (abs === 1) return one;
+            if (abs >= 2 && abs <= 4) return two;
+            return five;
+        }
+
+        // ===== FILTER =====
+        function filterMenu(category, btn) {
+            currentFilter = category;
+            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(category);
+        }
+
+        // ===== SCROLL TO MENU =====
+        function scrollToMenu() {
+            document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== BURGER MENU =====
+        function toggleMenu() {
+            const burger = document.getElementById('burger');
+            const menu = document.getElementById('mobileMenu');
+            burger.classList.toggle('active');
+            menu.classList.toggle('open');
+        }
+
+        function closeMenu() {
+            document.getElementById('burger').classList.remove('active');
+            document.getElementById('mobileMenu').classList.remove('open');
+        }
+
+        // ===== HEADER SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===== INIT =====
+        renderMenu();
+    </script>
+</body>
+</html>
